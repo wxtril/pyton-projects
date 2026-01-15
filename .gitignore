@@ -1,2 +1,8 @@
 /bot1.py
 /test
+.env
+__pycache__/
+*.pyc
+config.local.json
+config.json
+.env

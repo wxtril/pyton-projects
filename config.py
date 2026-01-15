@@ -1,3 +1,16 @@
+import json
+import os
 import telebot
-CHANNEL_ID = '@wxtrilq_myURL'
-bot = telebot.TeleBot('8499061437:AAGfn2iTL4XW5Gjf1YFFj9TA1J0_6VF9SFY')
+
+# Полный путь к файлу
+current_dir = os.path.dirname(os.path.abspath(__file__))
+config_path = os.path.join(current_dir, 'config.json')
+
+# Читаем config.json
+with open(config_path, 'r', encoding='utf-8') as f:
+    config = json.load(f)
+
+BOT_TOKEN = config['BOT_TOKEN']
+CHANNEL_ID = config['CHANNEL_ID']
+
+bot = telebot.TeleBot(BOT_TOKEN)

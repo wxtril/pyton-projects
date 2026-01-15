@@ -1,14 +1,12 @@
-import telebot
 from config import bot
+import handlers.common as common
+import handlers.post as post
+import handlers.day as day
 
-from handlers.common import register_common_handlers
-from handlers.post import register_post_handlers
-from handlers.day import register_day_handlers
+# Регистрируем все обработчики
+common.register_common_handlers(bot)
+post.register_post_handlers(bot)
+day.register_day_handlers(bot)
 
-bot = telebot.TeleBot('8499061437:AAGfn2iTL4XW5Gjf1YFFj9TA1J0_6VF9SFY')
-
-register_common_handlers(bot)
-register_post_handlers(bot)
-register_day_handlers(bot)
-
-bot.polling(none_stop=True)
+print("🤖 Бот запускается...")
+bot.polling(none_stop=True, interval=0)
